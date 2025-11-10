@@ -1,0 +1,41 @@
+[project]
+name = "novel-compressor"
+version = "0.1.0"
+description = "AI-powered tool to compress novel chapters into structured data for long-term context tracking."
+authors = [
+    {name = "MOEBLACK", email = "kuronekorachi@gmail.com"},
+]
+dependencies = [
+    "click>=8.1.7",
+    "pymongo>=4.6.1",
+    "openai>=1.12.0",
+    "pydantic>=2.6.1",
+    "python-dotenv>=1.0.1",
+    "tqdm>=4.66.1",
+    "pip>=25.3",
+    "plotly>=5.20.0",
+    "kaleido>=0.2.1",
+]
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+
+[project.scripts]
+novel-compress = "novel_compress.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = [
+    "tests",
+]
+pythonpath = [
+    "src"
+]
+
+[tool.uv]
+index-url = "https://mirror.nju.edu.cn/pypi/web/simple"
